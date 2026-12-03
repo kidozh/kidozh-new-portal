@@ -50,17 +50,17 @@ const TppPage = () => (
             text-center mr-4 mb-2 dark:bg-brand-600
               dark:hover:bg-brand-600 dark:focus:ring-brand-300" href="https://doi.org/10.1016/j.ymssp.2025.112499">机械系统及信号处理</a>
 
-            <a className="text-white bg-slate-700 shrink-0
+            <span className="relative mr-2 mb-2 inline-flex">
+              <a className="peer text-white bg-slate-700 shrink-0
               hover:bg-slate-800 focus:outline-hidden 
               focus:ring-4 focus:ring-brand-300
               font-light rounded-full text-normal px-5 py-2.5 
-              text-center mr-2 mb-2 dark:bg-slate-100 dark:text-black
-                dark:hover:bg-slate-200 dark:focus:ring-slate-200" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4973757" data-tooltip-target="tooltip-default" type="button">预印本<sup>*</sup></a>
-
-            <div id="tooltip-default" role="tooltip" className="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-2xs opacity-0 tooltip dark:bg-gray-700">
-              预印本可在 SSRN 阅读，正式版本已发表于 MSSP。
-              <div class="tooltip-arrow" data-popper-arrow></div>
-            </div>
+              text-center dark:bg-slate-100 dark:text-black
+                dark:hover:bg-slate-200 dark:focus:ring-slate-200" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4973757" aria-describedby="preprint-note">预印本<sup>*</sup></a>
+              <span id="preprint-note" role="tooltip" className="pointer-events-none invisible absolute right-0 top-full z-10 mt-2 w-56 max-w-[70vw] rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-sm peer-hover:visible peer-focus-visible:visible dark:bg-gray-700">
+                预印本可在 SSRN 阅读，正式版本已发表于 MSSP。
+              </span>
+            </span>
 
           </div>
           <div className="flex justify-center mt-4">
@@ -88,7 +88,7 @@ const TppPage = () => (
 
         <div className="lg:shrink-0" >
           <div className="p-6 flex-1 justify-item-center">
-            <img className="max-w-full flex justify-center 
+            <img loading="lazy" decoding="async" width={400} height={331} className="w-auto max-w-full flex justify-center
             h-48 md:h-36 rounded-2xl dark:bg-slate-200" src={CSCLogo} alt="Logo of China scholarship council" />
           </div>
 
@@ -850,21 +850,21 @@ const ModelResponsePage = () => (
     <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-4">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={SaturatedFrequency} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={SaturatedFrequency} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">分类准确率的饱和</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">随着采样频率的增加，分类准确率首先会提高，一旦超过阈值（称为饱和频率，也对应着前面的最小采样频率），分类准确率就会达到饱和，即使采样持续时间发生变化。</p>
 
         </div>
 
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={EquivalentAccuracySurface} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={EquivalentAccuracySurface} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">连续等效精度方程</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">由于具有相同的原生精度，因此当采样时长超过最小采样时长时，有关采样持续时间的精度响应遵循连续等效精度方程（一个凹的超几何方程）。</p>
 
         </div>
 
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={QuiverGraphEquivalentAccuracy} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={QuiverGraphEquivalentAccuracy} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">同源性</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">任何满足频率和持续时间最小充分条件（即最小充要单元）的连续信号段都是同源的，都能以相同的本机精度表示过程发生率，而与初始相位和信号中的位置无关。</p>
 

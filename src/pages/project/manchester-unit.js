@@ -50,17 +50,17 @@ const TppPage = () => (
             text-center mr-4 mb-2 dark:bg-brand-600
               dark:hover:bg-brand-600 dark:focus:ring-brand-300" href="https://doi.org/10.1016/j.ymssp.2025.112499">MSSP</a>
 
-            <a className="text-white bg-slate-700 shrink-0
+            <span className="relative mr-2 mb-2 inline-flex">
+              <a className="peer text-white bg-slate-700 shrink-0
               hover:bg-slate-800 focus:outline-hidden 
               focus:ring-4 focus:ring-brand-300
               font-light rounded-full text-normal px-5 py-2.5 
-              text-center mr-2 mb-2 dark:bg-slate-100 dark:text-black
-                dark:hover:bg-slate-200 dark:focus:ring-slate-200" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4973757" data-tooltip-target="tooltip-default" type="button">Preprint<sup>*</sup></a>
-
-            <div id="tooltip-default" role="tooltip" className="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-2xs opacity-0 tooltip dark:bg-gray-700">
-              Preprint version of the paper is available on SSRN. The final version is published on MSSP.
-              <div class="tooltip-arrow" data-popper-arrow></div>
-            </div>
+              text-center dark:bg-slate-100 dark:text-black
+                dark:hover:bg-slate-200 dark:focus:ring-slate-200" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4973757" aria-describedby="preprint-note">Preprint<sup>*</sup></a>
+              <span id="preprint-note" role="tooltip" className="pointer-events-none invisible absolute right-0 top-full z-10 mt-2 w-56 max-w-[70vw] rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-sm peer-hover:visible peer-focus-visible:visible dark:bg-gray-700">
+                Preprint version of the paper is available on SSRN. The final version is published on MSSP.
+              </span>
+            </span>
 
           </div>
           <div className="flex justify-center mt-4">
@@ -88,7 +88,7 @@ const TppPage = () => (
 
         <div className="lg:shrink-0" >
           <div className="p-6 flex-1 justify-item-center">
-            <img className="max-w-full flex justify-center 
+            <img loading="lazy" decoding="async" width={400} height={331} className="w-auto max-w-full flex justify-center
             h-48 md:h-36 rounded-2xl dark:bg-slate-200" src={CSCLogo} alt="Logo of China scholarship council" />
           </div>
 
@@ -850,21 +850,21 @@ const ModelResponsePage = () => (
     <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-4">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={SaturatedFrequency} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={SaturatedFrequency} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">Saturated</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">With the increase in sample frequency, the classification accuracy firstly increases and gets saturated once it exceeds the threshold, called saturated frequency, despite the change in sample duration.</p>
 
         </div>
 
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={EquivalentAccuracySurface} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={EquivalentAccuracySurface} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">CEA theorem</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">Because of the same native accuracy, the accuracy response regarding sample duration when it exceeding the MSD follows the continuous equivalent accuracy equation.</p>
 
         </div>
 
         <div className="p-6 shadow-lg rounded-lg bg-white dark:bg-slate-900">
-          <img src={QuiverGraphEquivalentAccuracy} alt="Model Response" className="w-full h-auto rounded-lg" />
+          <img loading="lazy" decoding="async" width={461} height={346} src={QuiverGraphEquivalentAccuracy} alt="Model Response" className="w-full h-auto rounded-lg" />
           <h1 className="text-xl mt-4 font-medium text-brand-700 dark:text-brand-200">Homologous</h1>
           <p className="text-sm mt-2 font-medium text-slate-500 dark:text-gray-400 max-w-none">Any consecutive signal segment fulfilling the minimum sufficient condition for frequency and duration, also the minimum sufficient unit, is homologous to represent process incidence with the same native accuracy regardless of initial phase and location in the signal.</p>
 

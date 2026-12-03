@@ -348,7 +348,7 @@ const TppPage = () => {
 
         <div className="lg:shrink-0" >
           <div className="p-6 flex-1 justify-item-center">
-            <img className="max-w-full flex justify-center 
+            <img loading="lazy" decoding="async" width={400} height={331} className="w-auto max-w-full flex justify-center
             h-48 md:h-36
             border-r-8 rounded-2xl dark:shadow-xl dark:bg-slate-200" src={CSCLogo} alt="Logo of China scholarship council" />
           </div>

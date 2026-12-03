@@ -110,13 +110,13 @@ const TppPage = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             <figure className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md">
-              <img className="w-full h-auto rounded-lg bg-white p-2" src={TppImage} alt={t("project.minimalDesign.figure1Alt")} />
+              <img loading="lazy" decoding="async" width={443} height={260} className="w-full h-auto rounded-lg bg-white p-2" src={TppImage} alt={t("project.minimalDesign.figure1Alt")} />
               <figcaption className="text-sm mt-4 text-slate-500 dark:text-slate-300">
                 {t("project.minimalDesign.figure1Caption")}
               </figcaption>
             </figure>
             <figure className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md">
-              <img className="w-full h-auto rounded-lg bg-white p-2" src={SaturatedFrequency} alt={t("project.minimalDesign.figure2Alt")} />
+              <img loading="lazy" decoding="async" width={461} height={346} className="w-full h-auto rounded-lg bg-white p-2" src={SaturatedFrequency} alt={t("project.minimalDesign.figure2Alt")} />
               <figcaption className="text-sm mt-4 text-slate-500 dark:text-slate-300">
                 {t("project.minimalDesign.figure2Caption")}
               </figcaption>

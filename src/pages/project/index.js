@@ -3,14 +3,6 @@ import Layout from "../../components/layout";
 import { Link, useTranslation } from 'gatsby-plugin-react-i18next'
 import Seo from "../../components/seo"
 import { graphql } from "gatsby"
-import Robonauts from "../../images/project/robonauts.jpg"
-import Spark from "../../images/project/sparks.jpg"
-import Window from "../../images/project/window.jpg"
-import Drill from "../../images/project/drill.jpg"
-import PluseTrace from "../../images/project/pulse-trace.jpg"
-import DnaSignalForm from "../../images/project/gene-6527964.jpg"
-import GalaxyImage from "../../images/project/galaxy-2357413_1920.jpg"
-import CloudImage from "../../images/project/cloud-computing.jpg"
 
 const ProjectCardLink = ({ to, ...props }) => (
     to.startsWith("/") && !to.startsWith("//")
@@ -35,16 +27,15 @@ const ProjectPreview = ({ onImage = false }) => {
 }
 
 const ProjectCardDark = ({ title, description, link, keywords, image }) => {
+    const { standard, large } = image.childImageSharp
     return (
-    <ProjectCardLink to={link} className="bg-white dark:bg-gray-800 shadow-lg rounded-xl overflow-hidden
-     group hover:transition-all duration-500 ease-in-out hover:scale-105"
-            style={{
-                background: `linear-gradient( rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2) ), url(${image})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-            }}
-        >
-            <div className="px-8 py-12">
+    <ProjectCardLink to={link} className="group relative isolate overflow-hidden rounded-xl bg-gray-800 shadow-lg hover:scale-105 hover:transition-all duration-500 ease-in-out">
+            <img src={standard.src} srcSet={`${standard.src} ${standard.width}w, ${large.src} ${large.width}w`}
+                sizes="(min-width: 80rem) 25rem, (min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw"
+                loading="lazy" decoding="async" alt=""
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/80 to-black/20" />
+            <div className="relative px-8 py-12">
                 <ProjectPreview onImage />
 
                 <p className="mt-8 text-normal mb-24
@@ -83,7 +74,7 @@ const ProjectCard = ({ title, description, link, keywords }) => {
     );
 }
 
-const ProjectPage = () => {
+const ProjectPage = ({ data }) => {
     const { t } = useTranslation()
     return (
         <Layout>
@@ -106,7 +97,7 @@ const ProjectPage = () => {
                                 description={t("project.cards.ebpc.description")}
                                 link="/project/ebpc"
                                 keywords={t("project.cards.ebpc.keywords")}
-                                image={CloudImage}
+                                image={data.cloudImage}
                             />
 
                             <ProjectCardDark
@@ -114,7 +105,7 @@ const ProjectPage = () => {
                                 description={t("project.cards.msu.description")}
                                 link="/project/manchester-unit"
                                 keywords={t("project.cards.msu.keywords")}
-                                image={DnaSignalForm}
+                                image={data.dnaSignalForm}
                             />
 
                             <ProjectCard
@@ -131,7 +122,7 @@ const ProjectPage = () => {
                                 description={t("project.cards.tpp.description")}
                                 link="/project/tpp"
                                 keywords={t("project.cards.tpp.keywords")}
-                                image={GalaxyImage}
+                                image={data.galaxyImage}
 
                             />
 
@@ -170,7 +161,7 @@ const ProjectPage = () => {
                                 description={t("project.cards.lstmWear.description")}
                                 link="https://www.sciencedirect.com/science/article/abs/pii/S0736584519303655"
                                 keywords={t("project.cards.lstmWear.keywords")}
-                                image={Robonauts}
+                                image={data.robonauts}
                             />
 
                             <ProjectCardDark
@@ -178,28 +169,28 @@ const ProjectPage = () => {
                                 description={t("project.cards.multiCond.description")}
                                 link="https://arch-blog.kidozh.com/projects/keras_detect_tool_wear/"
                                 keywords={t("project.cards.multiCond.keywords")}
-                                image={Drill}
+                                image={data.drill}
                             />
                             <ProjectCardDark
                                 title={t("project.cards.transfer.title")}
                                 description={t("project.cards.transfer.description")}
                                 link="https://arch-blog.kidozh.com/projects/transfer_learning_NASA/"
                                 keywords={t("project.cards.transfer.keywords")}
-                                image={Spark}
+                                image={data.sparks}
                             />
                             <ProjectCardDark
                                 title={t("project.cards.tda.title")}
                                 description={t("project.cards.tda.description")}
                                 link="https://arch-blog.kidozh.com/projects/keras_detect_tool_wear/visualization.html"
                                 keywords={t("project.cards.tda.keywords")}
-                                image={PluseTrace}
+                                image={data.pulseTrace}
                             />
                             <ProjectCardDark
                                 title={t("project.cards.cgan.title")}
                                 description={t("project.cards.cgan.description")}
                                 link="https://arch-blog.kidozh.com/projects/digital_twins_by_GAN/"
                                 keywords={t("project.cards.cgan.keywords")}
-                                image={Window}
+                                image={data.windowCover}
                             />
 
                         </div>
@@ -244,7 +235,21 @@ export const Head = () => <Seo title="Projects" />
 export default ProjectPage;
 
 export const query = graphql`
+    fragment ProjectCover on File {
+        childImageSharp {
+            standard: resize(width: 480, quality: 76, toFormat: WEBP) { src width }
+            large: resize(width: 960, quality: 76, toFormat: WEBP) { src width }
+        }
+    }
     query ProjectIndexQuery($language: String!) {
+        robonauts: file(relativePath: {eq: "project/robonauts.jpg"}) { ...ProjectCover }
+        sparks: file(relativePath: {eq: "project/sparks.jpg"}) { ...ProjectCover }
+        windowCover: file(relativePath: {eq: "project/window.jpg"}) { ...ProjectCover }
+        drill: file(relativePath: {eq: "project/drill.jpg"}) { ...ProjectCover }
+        pulseTrace: file(relativePath: {eq: "project/pulse-trace.jpg"}) { ...ProjectCover }
+        dnaSignalForm: file(relativePath: {eq: "project/gene-6527964.jpg"}) { ...ProjectCover }
+        galaxyImage: file(relativePath: {eq: "project/galaxy-2357413_1920.jpg"}) { ...ProjectCover }
+        cloudImage: file(relativePath: {eq: "project/cloud-computing.jpg"}) { ...ProjectCover }
         locales: allLocale(filter: { language: { eq: $language } }) {
             edges {
                 node {

@@ -25,6 +25,13 @@ module.exports = {
         path: `${__dirname}/src/images`,
       },
     },
+    {
+      resolve: "gatsby-source-filesystem",
+      options: {
+        name: "profile",
+        path: `${__dirname}/static/images/`,
+      },
+    },
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
@@ -100,6 +107,7 @@ module.exports = {
             resolve: "gatsby-remark-images",
             options: {
               maxWidth: 750,
+              withWebp: true,
               linkImagesToOriginal: false,
             },
           },
@@ -134,8 +142,6 @@ module.exports = {
           respectDNT: true,
           // Avoids sending pageview hits from custom paths
           exclude: [],
-          // Defaults to https://www.googletagmanager.com
-          origin: "kidozh.com",
           // Delays processing pageview events on route update (in milliseconds)
           delayOnRouteUpdate: 0,
         },

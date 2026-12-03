@@ -5,11 +5,11 @@ import Seo from "../components/seo"
 import { graphql } from "gatsby"
 import { Link, useTranslation } from "gatsby-plugin-react-i18next"
 import { GoFile } from "react-icons/go";
-import Portrait from "../../static/images/portrait.jpeg"
 
 
-const CVPage = () => {
+const CVPage = ({ data }) => {
     const { t } = useTranslation()
+    const { standard, retina } = data.portrait.childImageSharp
 
     return (
     <Layout>
@@ -24,7 +24,9 @@ const CVPage = () => {
                     <div class="grid md:grid-cols-2 ">
                         <div className="place-self-start">
                             <div className="bg-cover bg-no-repeat rounded-full h-52 w-52">
-                                <img src={Portrait} alt="profile" className="rounded-full h-52 w-52" />
+                                <img src={standard.src} srcSet={`${standard.src} 1x, ${retina.src} 2x`}
+                                    width={208} height={208} decoding="async" alt={t('resume.name')}
+                                    className="rounded-full h-52 w-52" />
                             </div>
                         </div>
                         <div class="place-self-end grid justify-items-end">
@@ -265,6 +267,12 @@ export default CVPage
 
 export const query = graphql`
     query ResumePageQuery($language: String!) {
+        portrait: file(sourceInstanceName: {eq: "profile"}, relativePath: {eq: "portrait.jpeg"}) {
+            childImageSharp {
+                standard: resize(width: 208, height: 208, toFormat: WEBP, quality: 82) { src }
+                retina: resize(width: 416, height: 416, toFormat: WEBP, quality: 82) { src }
+            }
+        }
         locales: allLocale(filter: {language: {eq: $language}}) {
             edges {
                 node {
