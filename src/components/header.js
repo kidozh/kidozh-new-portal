@@ -75,6 +75,7 @@ const Header = ({ siteTitle }) => {
                   <li key={to}>
                     <Link
                       to={to}
+                      data-resume-link={to === "/resume/" ? "" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={`block rounded-lg px-3 py-2.5 font-medium focus-visible:outline-2 focus-visible:outline-brand-700 md:px-2 dark:focus-visible:outline-brand-300 ${active
                         ? "bg-brand-100 text-brand-900 md:bg-transparent md:text-brand-700 md:underline md:decoration-brand-500 md:decoration-2 md:underline-offset-8 dark:bg-brand-950 dark:text-brand-300 md:dark:bg-transparent"
