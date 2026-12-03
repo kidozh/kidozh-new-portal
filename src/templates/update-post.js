@@ -1,55 +1,39 @@
 import * as React from "react"
-import { graphql } from 'gatsby'
-import { Link } from "gatsby"
+import { graphql } from "gatsby"
+import { Link, useTranslation } from "gatsby-plugin-react-i18next"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import { useTranslation } from 'gatsby-plugin-react-i18next'
+import "../styles/update-post.css"
 
-const UpdatePostPage = ({data}) => {
-    const post = data.markdownRemark;
-    const { t } = useTranslation()
+const UpdatePostPage = ({ data }) => {
+  const { html, frontmatter } = data.markdownRemark
+  const { t } = useTranslation()
 
-    return (
-        <Layout>
-
-            <div className="bg-indigo-200 dark:bg-indigo-400 p-8 bg-fine-wave-bg-light dark:bg-fine-wave-bg-dark ">
-                <div className="bg-gray-50 dark:bg-slate-800 rounded-xl max-w-(--breakpoint-md) mx-auto group hover:transition-all duration-500 ease-in-out hover:scale-101">
-                    <section className="mx-auto  px-12 pt-32">
-                        <h4 className="text-md font-bold font-montserrat text-gray-500 dark:text-gray-400 ">
-                            {post.frontmatter.date}
-                        </h4>
-                        <h1 className="text-4xl font-bold mt-4 font-montserrat text-gray-800 dark:text-gray-100 ">
-                            {post.frontmatter.title}
-                        </h1>
-                        
-                        <hr className="my-4 mt-4 mb-8 h-2 border-4 w-32 border-orange-600 dark:border-indigo-400 group-hover:w-full transition-all duration-1000 ease-in-out" />
-                        <article className="prose dark:prose-invert
-                            prose-img:rounded-xl prose-a:text-orange-600 hover:prose-a:text-orange-800
-                                transition-all duration-500 ease-in-out prose-a:no-underline
-                            dark:prose-a:text-indigo-300 dark:hover:prose-a:text-indigo-400
-                        
-                        lg:prose-xl max-w-none prose-stone" >
-                            <div className="mt-8" dangerouslySetInnerHTML={{ __html: post.html }}></div>
-                        </article>
-
-                    </section>
-
-                    <section className="w-full mx-auto max-w-(--breakpoint-xl) px-12 pb-16">
-                        <div className="mt-16">
-                            <p className="text-gray-800 dark:text-gray-100 font-montserrat">
-                                <Link to="/update" className="text-orange-600 hover:text-orange-700 dark:text-indigo-400 dark:hover:text-indigo-500">{t('updatePost.backToUpdates')}</Link>
-                            </p>
-                        </div>
-                    </section>
-                </div>
-
-                
-                
-
-            </div>
-
-        </Layout>
-    )
+  return (
+    <Layout>
+      <div className="bg-gray-100 sm:bg-fine-wave-bg-light sm:p-6 lg:py-12 dark:bg-slate-950 dark:sm:bg-fine-wave-bg-dark">
+        <article className="mx-auto max-w-3xl bg-white px-5 py-8 font-interface sm:rounded-2xl sm:px-10 sm:py-12 sm:shadow-sm lg:px-14 dark:bg-slate-900">
+          <header className="border-b border-slate-200 pb-6 dark:border-slate-700">
+            <time dateTime={frontmatter.date} className="text-sm font-medium tabular-nums text-slate-600 dark:text-slate-400">
+              {frontmatter.date}
+            </time>
+            <h1 className="mt-3 wrap-anywhere text-balance text-3xl leading-[1.14] font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              {frontmatter.title}
+            </h1>
+          </header>
+          <div
+            className="update-prose prose prose-slate mt-6 max-w-none sm:prose-lg dark:prose-invert"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+          <footer className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-700">
+            <Link to="/update/" className="inline-flex min-h-11 items-center font-medium text-brand-800 underline-offset-4 hover:underline dark:text-brand-300">
+              {t('updatePost.backToUpdates')}
+            </Link>
+          </footer>
+        </article>
+      </div>
+    </Layout>
+  )
 }
 
 export const query = graphql`

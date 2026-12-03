@@ -10,18 +10,6 @@
 const path = require(`path`)
 const { createFilePath } = require(`gatsby-source-filesystem`)
 
-exports.createPages = async ({ actions }) => {
-  const { createPage } = actions
-  createPage({
-    path: "/using-dsg",
-    component: require.resolve("./src/templates/using-dsg.js"),
-    context: {},
-    defer: true,
-  })
-
-
-}
-
 exports.onCreateNode = ({ node, getNode, actions }) => {
   const { createNodeField } = actions
 
@@ -38,6 +26,14 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
 
 exports.createPages = async ({ graphql, actions }) => {
   const { createPage } = actions
+  // The i18n plugin also creates each historical /zh/project/*-zh/ alias.
+  for (const slug of ["tpp", "manchester-unit"]) {
+    createPage({
+      path: `/project/${slug}-zh/`,
+      component: require.resolve("./src/templates/legacy-project-redirect.js"),
+      context: { destination: `/zh/project/${slug}/` },
+    })
+  }
   const result = await graphql(`
     query {
       allMarkdownRemark {

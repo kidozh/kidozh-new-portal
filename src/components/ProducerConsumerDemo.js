@@ -332,12 +332,12 @@ function ProducerConsumerDemo({
         </div>
       </div>
 
-      <div className="flex gap-3 items-center mb-4">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="flex gap-2">
           <button onClick={start} disabled={running} className="text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-50 font-medium rounded-full px-4 py-2">{t('project.ebpc.start')}</button>
           <button onClick={stop} disabled={!running} className="text-orange-700 bg-orange-100 hover:bg-orange-200 disabled:opacity-50 font-medium rounded-full px-4 py-2">{t('project.ebpc.stop')}</button>
         </div>
-        <div className="ml-4 flex items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
           <label className="text-sm text-gray-600 dark:text-gray-300">{t('project.ebpc.modeLabel')}</label>
           <select value={mode} onChange={(e) => setMode(e.target.value)} className="text-sm p-1 rounded">
             <option value="bounded">{t('project.ebpc.modeBounded')}</option>

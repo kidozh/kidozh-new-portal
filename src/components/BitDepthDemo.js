@@ -181,7 +181,7 @@ export default function BitDepthDemo() {
         </div>
       </div>
 
-      <div className="flex gap-6 items-center">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
   <div className="text-sm text-gray-700 dark:text-gray-200">{t('project.ebpc.estimatedBits')}: <strong>{estimatedBits} bits</strong></div>
   <div className="text-sm text-gray-700 dark:text-gray-200">{t('project.ebpc.estimatedReduction')}: <strong>{reduction}%</strong></div>
         <div className="flex items-center gap-3">

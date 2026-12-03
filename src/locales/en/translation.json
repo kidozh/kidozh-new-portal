@@ -11,12 +11,14 @@
     "projects": "Projects",
     "updates": "Updates",
     "contact": "Contact",
-    "openMenu": "Open main menu"
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu",
+    "toggleTheme": "Toggle color theme"
   },
   "index": {
     "hi": "Hi",
     "description": "I am Jiduo Zhang and a Ph.D. student majoring in Mechanical Engineering at The University of Manchester.",
-    "github": "Github",
+    "github": "GitHub",
     "researchgate": "ResearchGate",
     "googleScholar": "Google Scholar",
       "github_link": "https://github.com/kidozh",

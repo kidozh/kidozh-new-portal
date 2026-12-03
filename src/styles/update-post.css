@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../fonts/stix-two-text-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../fonts/stix-two-text-latin-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.update-prose {
+  overflow-wrap: anywhere;
+  font-family: "STIX Two Text", Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.update-prose :is(h1, h2, h3, h4, h5, h6, table, figcaption) {
+  font-family: var(--font-interface);
+}
+
+.update-prose :is(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.update-prose a {
+  color: var(--color-brand-800);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dark .update-prose a {
+  color: var(--color-brand-300);
+}
+
+.update-prose blockquote {
+  border-inline-start: 3px solid var(--color-brand-600);
+  padding-inline-start: 1em;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.dark .update-prose blockquote {
+  border-color: var(--color-brand-400);
+}
+
+.update-prose blockquote p::before,
+.update-prose blockquote p::after {
+  content: none;
+}
+
+.update-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.update-prose pre {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+/* Preserve the image box reserved by gatsby-remark-images. */
+.update-prose .gatsby-resp-image-wrapper {
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.update-prose .gatsby-resp-image-image {
+  margin: 0;
+}

@@ -256,7 +256,7 @@ export default function ExponentialBackoffDemo() {
 
   return (
     <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-6">
-      <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white">{t('project.ebpc.expDemoTitle')}</h2>
+      <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{t('project.ebpc.expDemoTitle')}</h2>
       <hr className="h-1 my-6 w-24 bg-orange-500 border-orange-500" />
 
       <p className="text-gray-700 dark:text-gray-200 font-light mb-4">

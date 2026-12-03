@@ -3,8 +3,8 @@ import * as React from "react"
 
 import Layout from "../../components/layout"
 import Seo from "../../components/seo"
-import { Link, graphql } from "gatsby"
-import { useTranslation } from 'gatsby-plugin-react-i18next'
+import { graphql } from "gatsby"
+import { Link, useTranslation } from "gatsby-plugin-react-i18next"
 import CIRPICMELogo from "../../images/project/tpp/cirp-icme-logo.webp"
 import CSCLogo from "../../images/project/china-scholarship-logo.jpg"
 
@@ -131,27 +131,27 @@ const TppPage = () => {
 
   return (
     <Layout>
-    <section className="bg-gray-50 dark:bg-slate-600">
+    <section className="bg-gray-50 dark:bg-stone-800">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-32">
-  <h1 className="text-8xl md:text-12xl font-mont text-center font-bold text-orange-400 dark:text-white ebpc-animated ebpc-title">{t('project.ebpc.title')}</h1>
+  <h1 className="text-8xl md:text-12xl text-center font-bold text-brand-400 dark:text-white ebpc-animated ebpc-title">{t('project.ebpc.title')}</h1>
     <h4 className="text-2xl mt-2 font-medium text-slate-700 dark:text-white text-center">{t('project.ebpc.subtitle')}</h4>
         
 
         <p className="mt-16 mb-0 font-bold text-gray-400 max-w-none dark:text-gray-300 text-center">
-          <Link to="#">Jiduo Zhang</Link><sup>1*</sup>, &nbsp;
-          <Link className="hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-150 ease-in-out" to="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</Link><sup>1</sup> and&nbsp;
-          <Link className="hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-150 ease-in-out" to="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</Link><sup>1</sup>
+          <a href="#">Jiduo Zhang</a><sup>1*</sup>, &nbsp;
+          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</a><sup>1</sup> and&nbsp;
+          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</a><sup>1</sup>
         </p>
         <p className="font-bold text-gray-400 max-w-none dark:text-gray-300 mt-0 text-center"><sup>1</sup> {t('project.ebpc.affiliation')}</p>
 
         <div className="mt-12 flex-1 justify-items-center">
           <div className="flex justify-center">
-            <Link className="text-white bg-orange-700 shrink-0
-            hover:bg-orange-800 focus:outline-hidden 
-            focus:ring-4 focus:ring-orange-300 
+            <a className="text-white bg-brand-700 shrink-0
+            hover:bg-brand-800 focus:outline-hidden
+            focus:ring-4 focus:ring-brand-300
             font-medium rounded-full text-normal px-5 py-2.5 
-            text-center mr-2 mb-2 dark:bg-blue-600
-              dark:hover:bg-blue-700 dark:focus:ring-blue-800" to="https://link.springer.com/article/10.1007/s10845-025-02657-7">{t('project.ebpc.readPaper')}</Link>
+            text-center mr-2 mb-2 dark:bg-brand-700
+              dark:hover:bg-brand-600 dark:focus:ring-brand-300" href="https://link.springer.com/article/10.1007/s10845-025-02657-7">{t('project.ebpc.readPaper')}</a>
             {/* <Link className="px-5 py-2.5 
              text-blue-700 dark:text-blue-100
             text-center mr-2 mb-2" 
@@ -165,69 +165,69 @@ const TppPage = () => {
 
     <section className="bg-gray-100 dark:bg-slate-700 pb-8">
       <div className="w-full mx-auto max-w-6xl max-w-(--breakpoint-l) px-6 py-8">
-        <h1 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white max-w-none">
+        <h1 className="text-2xl font-bold text-gray-800 dark:text-white max-w-none">
           {t('project.ebpc.highlightsHeading')}
         </h1>
       </div>
       <div className="w-full mx-auto max-w-6xl max-w-(--breakpoint-xl) px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl overflow-hidden
-      hover:bg-linear-to-r hover:from-orange-200 hover:to-red-200
-      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-cyan-500 dark:hover:to-blue-500
+      hover:bg-linear-to-r hover:from-brand-50 hover:to-brand-100
+      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-stone-800 dark:hover:to-brand-950
       group hover:transition-all duration-500 ease-in-out p-6">
-          <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white">{t('project.ebpc.exponential.title')}</h2>
-          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-orange-500 border-orange-500 group-hover:transition-all ease-in-out duration-800
-            border-2 dark:bg-indigo-500 dark:border-indigo-500
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{t('project.ebpc.exponential.title')}</h2>
+          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-brand-500 border-brand-500 group-hover:transition-all ease-in-out duration-800
+            border-2 dark:bg-brand-500 dark:border-brand-500
              dark:group-hover:bg-slate-100 dark:group-hover:border-slate-100
-              group-hover:bg-red-600 group-hover:border-red-600" />
+              group-hover:bg-brand-700 group-hover:border-brand-700" />
           <p className="mt-4 font-light text-normal text-gray-700
-            dark:text-gray-200 border-b-orange-700">
+            dark:text-gray-200 border-b-brand-700">
               {t('project.ebpc.exponential.desc')}
             </p>
         </div>
         <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl overflow-hidden
-      hover:bg-linear-to-r hover:from-orange-200 hover:to-red-200
-      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-cyan-500 dark:hover:to-blue-500
+      hover:bg-linear-to-r hover:from-brand-50 hover:to-brand-100
+      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-stone-800 dark:hover:to-brand-950
       group hover:transition-all duration-500 ease-in-out p-6">
-          <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white">{t('project.ebpc.datamin.title')}</h2>
-          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-orange-500 border-orange-500 group-hover:transition-all ease-in-out duration-800
-            border-2 dark:bg-indigo-500 dark:border-indigo-500
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{t('project.ebpc.datamin.title')}</h2>
+          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-brand-500 border-brand-500 group-hover:transition-all ease-in-out duration-800
+            border-2 dark:bg-brand-500 dark:border-brand-500
              dark:group-hover:bg-slate-100 dark:group-hover:border-slate-100
-              group-hover:bg-red-600 group-hover:border-red-600" />
+              group-hover:bg-brand-700 group-hover:border-brand-700" />
           <p className="mt-4  font-light text-normal text-gray-700
-            dark:text-gray-200 border-b-orange-700">
+            dark:text-gray-200 border-b-brand-700">
               {t('project.ebpc.datamin.desc')}<sup>[1]</sup>
 
             </p>
             <p className="mt-4  font-light text-normal text-gray-700
-            dark:text-gray-200 border-b-orange-700"><small>[1]: <Link to="/project/manchester-unit" className="text-orange-400 dark:text-indigo-500">Minimum Sufficient Unit Theory</Link></small></p>
+            dark:text-gray-200 border-b-brand-700"><small>[1]: <Link to="/project/manchester-unit/" className="text-brand-400 dark:text-brand-300">{t('project.ebpc.dataCompressionNoteLinkText')}</Link></small></p>
         </div>
 
         <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl overflow-hidden
-      hover:bg-linear-to-r hover:from-orange-200 hover:to-red-200
-      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-cyan-500 dark:hover:to-blue-500
+      hover:bg-linear-to-r hover:from-brand-50 hover:to-brand-100
+      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-stone-800 dark:hover:to-brand-950
       group hover:transition-all duration-500 ease-in-out p-6">
-          <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white">{t('project.ebpc.producer.title')}</h2>
-          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-orange-500 border-orange-500 group-hover:transition-all ease-in-out duration-800
-            border-2 dark:bg-indigo-500 dark:border-indigo-500
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{t('project.ebpc.producer.title')}</h2>
+          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-brand-500 border-brand-500 group-hover:transition-all ease-in-out duration-800
+            border-2 dark:bg-brand-500 dark:border-brand-500
              dark:group-hover:bg-slate-100 dark:group-hover:border-slate-100
-              group-hover:bg-red-600 group-hover:border-red-600" />
+              group-hover:bg-brand-700 group-hover:border-brand-700" />
           <p className="mt-4  font-light text-normal text-gray-700
-            dark:text-gray-200 border-b-orange-700">
+            dark:text-gray-200 border-b-brand-700">
               {t('project.ebpc.producer.desc')}
             </p>
         </div>
 
         <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl overflow-hidden
-      hover:bg-linear-to-r hover:from-orange-200 hover:to-red-200
-      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-cyan-500 dark:hover:to-blue-500
+      hover:bg-linear-to-r hover:from-brand-50 hover:to-brand-100
+      hover:scale-105 dark:hover:bg-linear-to-r dark:hover:from-stone-800 dark:hover:to-brand-950
       group hover:transition-all duration-500 ease-in-out p-6">
-          <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white">{t('project.ebpc.prioritisation.title')}</h2>
-          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-orange-500 border-orange-500 group-hover:transition-all ease-in-out duration-800
-            border-2 dark:bg-indigo-500 dark:border-indigo-500
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{t('project.ebpc.prioritisation.title')}</h2>
+          <hr className="h-1 my-8 w-32 group-hover:w-full mt-2 mb-4 bg-brand-500 border-brand-500 group-hover:transition-all ease-in-out duration-800
+            border-2 dark:bg-brand-500 dark:border-brand-500
              dark:group-hover:bg-slate-100 dark:group-hover:border-slate-100
-              group-hover:bg-red-600 group-hover:border-red-600" />
+              group-hover:bg-brand-700 group-hover:border-brand-700" />
           <p className="mt-4  font-light text-normal text-gray-700
-            dark:text-gray-200 border-b-orange-700">
+            dark:text-gray-200 border-b-brand-700">
               {t('project.ebpc.prioritisation.desc')}
             </p>
         </div>
@@ -237,7 +237,7 @@ const TppPage = () => {
 
     <section className="bg-gray-50 dark:bg-slate-800">
       <div className="w-full mx-auto max-w-6xl px-6 py-12">
-  <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.expDemoHeading')}</h2>
+  <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.expDemoHeading')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <ExponentialBackoffDemo />
           <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-6">
@@ -253,7 +253,7 @@ const TppPage = () => {
 
     <section className="bg-slate-100 dark:bg-slate-700">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-16">
-        <h2 className="text-4xl font-montserrat text-center font-bold mt-2 text-orange-700 dark:text-blue-200 max-w-none">
+        <h2 className="text-4xl text-center font-bold mt-2 text-brand-700 dark:text-brand-200 max-w-none">
           {t('project.ebpc.bitDepthTitle')}
         </h2>
         
@@ -272,9 +272,9 @@ const TppPage = () => {
           
         </div>
         <p className="text-2xl mt-4 text-center font-medium text-slate-500 dark:text-slate-200 max-w-none">
-          <small>{t('project.ebpc.dataCompressionNotePrefix')} <Link to="/project/manchester-unit" className="text-orange-500 dark:text-blue-200 hover:text-orange-700
+          <small>{t('project.ebpc.dataCompressionNotePrefix')} <Link to="/project/manchester-unit/" className="text-brand-500 dark:text-brand-200 hover:text-brand-700
            transition-all duration-150 ease-in-out underline
-           dark:hover:text-blue-200">{t('project.ebpc.dataCompressionNoteLinkText')}</Link> {t('project.ebpc.dataCompressionNoteSuffix')}</small>
+           dark:hover:text-brand-200">{t('project.ebpc.dataCompressionNoteLinkText')}</Link> {t('project.ebpc.dataCompressionNoteSuffix')}</small>
         </p>
         {/* Data size table removed per request */}
       </div>
@@ -282,11 +282,11 @@ const TppPage = () => {
 
     <section className="bg-white dark:bg-slate-800">
       <div className="w-full mx-auto max-w-6xl px-6 py-12">
-  <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.producerHeading')}</h2>
+  <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.producerHeading')}</h2>
   <p className="text-sm text-gray-600 dark:text-gray-300">{t('project.ebpc.producerComparison')}</p>
         <div className="mb-4 mt-2 flex gap-3">
-          <button onClick={startAll} className="text-white bg-orange-600 hover:bg-orange-700 font-medium rounded-full px-4 py-2">{t('project.ebpc.startAll')}</button>
-          <button onClick={stopAll} className="text-orange-700 bg-orange-100 hover:bg-orange-200 font-medium rounded-full px-4 py-2">{t('project.ebpc.stopAll')}</button>
+          <button onClick={startAll} className="text-white bg-brand-600 hover:bg-brand-700 font-medium rounded-full px-4 py-2">{t('project.ebpc.startAll')}</button>
+          <button onClick={stopAll} className="text-brand-700 bg-brand-100 hover:bg-brand-200 font-medium rounded-full px-4 py-2">{t('project.ebpc.stopAll')}</button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <ProducerConsumerDemo ref={pcRefA} title={t('project.ebpc.concurrencyDefault') || 'Concurrency = 4 (default)'} initialConcurrency={4} initialProduceInterval={500} initialProcessTime={800} initialBufferSize={20} initialMode={'bounded'} globalStartId={globalStartId} globalStopId={globalStopId} externalProduceController={sharedControllerRef.current} />
@@ -298,7 +298,7 @@ const TppPage = () => {
 
     <section className="bg-gray-50 dark:bg-slate-800">
       <div className="w-full mx-auto max-w-6xl px-6 py-12">
-  <h2 className="text-2xl font-montserrat font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.deployHeading')}</h2>
+  <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">{t('project.ebpc.deployHeading')}</h2>
         <div className="flex justify-center">
           <div className="w-full max-w-6xl p-6 bg-white dark:bg-slate-800 rounded-lg shadow">
             
@@ -316,7 +316,7 @@ const TppPage = () => {
 
     <section className="bg-gray-100 dark:bg-slate-700">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-16">
-        <h1 className="text-4xl font-montserrat text-center font-bold mt-2 text-orange-700 dark:text-blue-200 max-w-none">
+        <h1 className="text-4xl text-center font-bold mt-2 text-brand-700 dark:text-brand-200 max-w-none">
           {t('project.ebpc.conclusionsHeading')}
         </h1>
         
@@ -335,14 +335,14 @@ const TppPage = () => {
 
 
 
-    <section className="bg-orange-100 dark:bg-blue-900">
+    <section className="bg-brand-100 dark:bg-brand-900">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-8 lg:flex align-middle">
         <div className="flex-1 justify-center align-middle">
-          <p className="text-4xl p-8 font-normal text-orange-900 dark:text-blue-200 max-w-none">
+          <p className="text-4xl p-8 font-normal text-brand-900 dark:text-brand-200 max-w-none">
             {t('project.ebpc.ackPrefix')} &nbsp;
-            <Link to="https://www.csc.edu.cn/" className="hover:text-orange-700
+            <a href="https://www.csc.edu.cn/" className="hover:text-brand-700
             transition-all duration-150 ease-in-out hover:underline font-bold
-            dark:hover:text-blue-200">{t('project.ebpc.ackLinkText')}</Link>{t('project.ebpc.ackSuffix')}
+            dark:hover:text-brand-200">{t('project.ebpc.ackLinkText')}</a>{t('project.ebpc.ackSuffix')}
           </p>
         </div>
 
@@ -362,7 +362,7 @@ const TppPage = () => {
 
     <section className="bg-gray-300 dark:bg-gray-700">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-8">
-        <h1 className="text-4xl font-montserrat text-center font-bold mt-2 text-gray-700 dark:text-blue-200 max-w-none">
+        <h1 className="text-4xl text-center font-bold mt-2 text-gray-700 dark:text-brand-200 max-w-none">
           {t('project.ebpc.statementForReviwerTitle')}
         </h1>
         <p className="text-2xl mt-4 font-normal text-gray-500 dark:text-gray-200 max-w-none">
@@ -383,9 +383,9 @@ const TppPage = () => {
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-8">
         <p className="text-2xl mt-2 font-normal text-gray-500 dark:text-gray-200 max-w-none">
           {t('project.ebpc.contactPromptPrefix')}&nbsp;
-          <Link to="/contact" className="text-orange-500 dark:text-blue-200 hover:text-orange-700
+          <Link to="/contact/" className="text-brand-500 dark:text-brand-200 hover:text-brand-700
            transition-all duration-150 ease-in-out underline
-           dark:hover:text-blue-200">{t('project.ebpc.contactUs')}</Link>
+           dark:hover:text-brand-200">{t('project.ebpc.contactUs')}</Link>
           {t('project.ebpc.contactPromptSuffix')} {t('project.ebpc.exceptPeople')} 
         </p>
 

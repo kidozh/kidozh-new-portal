@@ -1,6 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=PT+Mono&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 @config '../../tailwind.config.js';
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-interface: "Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-sans: var(--font-interface);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-brand-50: #fff8ed;
+  --color-brand-100: #ffebcc;
+  --color-brand-200: #ffd297;
+  --color-brand-300: #ffb45f;
+  --color-brand-400: #ff9135;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ca4b08;
+  --color-brand-700: #b64008;
+  --color-brand-800: #96350b;
+  --color-brand-900: #752c0e;
+  --color-brand-950: #421c0b;
+}
 
 
 
@@ -15,6 +39,23 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  html {
+    font-family: var(--font-interface);
+  }
+  :where(main h1, main h2) {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  :where(main h1, main h2):lang(zh) {
+    letter-spacing: 0;
+  }
+  :where(a, button, input, select, textarea):focus-visible {
+    outline-color: var(--color-brand-700);
+  }
+  .dark :where(a, button, input, select, textarea):focus-visible {
+    outline-color: var(--color-brand-300);
+  }
+
   *,
   ::after,
   ::before,

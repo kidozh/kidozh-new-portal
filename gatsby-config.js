@@ -30,15 +30,15 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `kidozh`,
+        short_name: `kidozh`,
         start_url: `/`,
-        background_color: `#663399`,
+        background_color: `#fffcf8`,
         // This will impact how browsers show your PWA/website
         // https://css-tricks.com/meta-theme-color-and-trickery/
-        theme_color: `#ffb465`,
+        theme_color: `#b64008`,
         display: `minimal-ui`,
-        icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+        icon: `src/images/kidozh-icon.svg`,
       },
     },
     'gatsby-plugin-postcss',
@@ -47,11 +47,17 @@ module.exports = {
       options: {
         languages: ["en", "zh"],
         defaultLanguage: "en",
+        pages: [
+          {
+            matchPath: "/:lang(zh)?/project/:slug(tpp|manchester-unit)",
+            getLanguageFromPath: true,
+          },
+        ],
         siteUrl: `https://kidozh.com/`,
         // Path to your translation JSON files
         localeJsonSourceName: `locales`, // name given to gatsby-source-filesystem for locales
-        // you can enable automatic redirection based on browser language
-        redirect: true,
+        // Layout applies the language preference after React hydrates the page.
+        redirect: false,
         // react-i18next options: disable Suspense to avoid navigation being blocked
         i18nextOptions: {
           react: {

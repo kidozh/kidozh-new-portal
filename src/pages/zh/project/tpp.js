@@ -1,46 +1,40 @@
 import * as React from "react"
 
 
-import Layout from "../../components/layout"
-import Seo from "../../components/seo"
-import { Link, graphql } from "gatsby"
-import TppImage from "../../images/project/tpp/tpp.svg"
-import TppCNNImage from "../../images/project/tpp/tpp_cnn.svg"
-import CIRPICMELogo from "../../images/project/tpp/cirp-icme-logo.webp"
-import CSCLogo from "../../images/project/china-scholarship-logo.jpg"
+import Layout from "../../../components/layout"
+import Seo from "../../../components/seo"
+import { graphql } from "gatsby"
+import { Link } from "gatsby-plugin-react-i18next"
+import TppImage from "../../../images/project/tpp/tpp.svg"
+import TppCNNImage from "../../../images/project/tpp/tpp_cnn.svg"
+import CIRPICMELogo from "../../../images/project/tpp/cirp-icme-logo.webp"
+import CSCLogo from "../../../images/project/china-scholarship-logo.jpg"
 
 const TppPage = () => (
   <Layout>
-    <section className="bg-blue-800 dark:bg-green-600">
-      <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-3">
-        <h4 class="text-xl font-medium text-white dark:text-white text-center">
-          <Link to="/project/tpp">English version available.</Link>
-          </h4>
-      </div>
-    </section>
-    <section className="bg-gray-50 dark:bg-slate-600">
+    <section className="bg-gray-50 dark:bg-stone-800">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-32">
-        <h4 class="text-2xl font-medium text-cyan-700 dark:text-green-100 text-center">消除深度学习模型处理信号的输入障碍</h4>
-        <h1 className="text-7xl md:text-8xl mt-2 text-center font-bold text-slate-900 dark:text-white">时间金字塔池化模型</h1>
+        <h4 class="text-2xl font-medium text-brand-700 dark:text-brand-100 text-center">消除深度学习模型处理信号的输入障碍</h4>
+        <h1 className="text-5xl sm:text-7xl md:text-8xl mt-2 text-center font-bold text-slate-900 dark:text-white">时间金字塔池化模型</h1>
         <p className="mt-16 mb-0 font-bold text-gray-400 max-w-none dark:text-gray-300 text-center">
-          <Link to="#">Jiduo Zhang</Link><sup>1*</sup>, &nbsp;
-          <Link className="hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-150 ease-in-out" to="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</Link><sup>1</sup>, &nbsp;
-          <Link className="hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-150 ease-in-out" to="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</Link><sup>1</sup>, &nbsp;
-          <Link className="hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-150 ease-in-out" to="https://www.researchgate.net/profile/Menghui-Zhu">Menghui Zhu</Link><sup>1</sup></p>
+          <a href="#">Jiduo Zhang</a><sup>1*</sup>, &nbsp;
+          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</a><sup>1</sup>, &nbsp;
+          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</a><sup>1</sup>, &nbsp;
+          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://www.researchgate.net/profile/Menghui-Zhu">Menghui Zhu</a><sup>1</sup></p>
         <p className="font-bold text-gray-400 max-w-none dark:text-gray-300 mt-0 text-center"><sup>1</sup> 曼彻斯特大学工学院</p>
 
         <div className="mt-12 flex-1 justify-items-center">
           <div className="flex justify-center">
-            <Link className="text-white bg-blue-700 shrink-0
-            hover:bg-blue-800 focus:outline-hidden 
-            focus:ring-4 focus:ring-blue-300 
+            <a className="text-white bg-brand-700 shrink-0
+            hover:bg-brand-800 focus:outline-hidden
+            focus:ring-4 focus:ring-brand-300
             font-medium rounded-full text-normal px-5 py-2.5 
-            text-center mr-2 mb-2 dark:bg-blue-600
-              dark:hover:bg-blue-700 dark:focus:ring-blue-800" to="https://doi.org/10.1016/j.procir.2024.08.406">查看我们的会议论文</Link>
-            <Link className="px-5 py-2.5 
-             text-blue-700 dark:text-blue-100
+            text-center mr-2 mb-2 dark:bg-brand-700
+              dark:hover:bg-brand-600 dark:focus:ring-brand-300" href="https://doi.org/10.1016/j.procir.2024.08.406">查看我们的会议论文</a>
+            <a className="px-5 py-2.5
+             text-brand-700 dark:text-brand-100
             text-center mr-2 mb-2" 
-            to="https://github.com/kidozh/tpp-cnn-network-for-incidence-identification">查看源代码</Link>
+            href="https://github.com/kidozh/tpp-cnn-network-for-incidence-identification">查看源代码</a>
           </div>
           
         </div>
@@ -51,7 +45,7 @@ const TppPage = () => (
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-16 lg:flex">
         {/* should place a TPP model here */}
         <div className="flex-1 p-6">
-          <h1 className="text-2xl mt-2 font-bold text-cyan-700 dark:text-cyan-200">分而池之</h1>
+          <h1 className="text-2xl mt-2 font-bold text-brand-700 dark:text-brand-200">分而池之</h1>
           <p className="text-xl mt-2 font-normal text-slate-500 dark:text-gray-400 max-w-none">
             <b className="font-bold text-slate-700 dark:text-gray-100">恒定形状的输出</b> &nbsp;
             正如图片所示，我们使用了三个池编号（1、2和4），这产生了由一个形状为（N，L，C），两个(N, L/2, C)， 三个(N, L/4, C)的向量组成的输出，
@@ -70,7 +64,7 @@ const TppPage = () => (
     <section className="bg-gray-50 dark:bg-slate-800">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 pt-16">
         <div className="flex-1 p-6">
-          <h1 className="text-2xl mt-2 font-bold text-cyan-700 dark:text-cyan-200">天生一对</h1>
+          <h1 className="text-2xl mt-2 font-bold text-brand-700 dark:text-brand-200">天生一对</h1>
           <p className="text-xl mt-2 font-normal text-slate-500 dark:text-gray-400 max-w-none">
           <b className="font-bold text-slate-700 dark:text-gray-100">在很小的模型下实现极快的处理速度</b>&nbsp;
             通过使用卷积神经网络（CNN），金字塔池化卷积神经网络可以识别信号的细微和宏观结构，共享权重，从而实现最小的参数以识别工况。
@@ -158,7 +152,7 @@ const TppPage = () => (
       </div>
     </section>
 
-    <section className="bg-slate-200 dark:bg-slate-600"> 
+    <section className="bg-slate-200 dark:bg-stone-800">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-16 lg:flex">
       <div className="lg:shrink-0" >
           <div className="flex-1 justify-item-center">
@@ -170,11 +164,11 @@ const TppPage = () => (
           <h1 className="text-2xl
           text-gray-500 dark:text-gray-200">
             此工作题为 "基于时间金字塔池化和卷积神经网络的切削工况识别"已被
-            <Link className="text-gray-500 dark:text-gray-200
-            ease-in-out hover:text-green-700 dark:hover:text-green-400
+            <a className="text-gray-500 dark:text-gray-200
+            ease-in-out hover:text-brand-700 dark:hover:text-brand-400
             hover:underline transition-all duration-300"
-             to="https://cirpicme.org/">
-              17届CIRP智能制造工程计算会议</Link>
+             href="https://cirpicme.org/">
+              17届CIRP智能制造工程计算会议</a>
             <b className="text-bold text-gray-900 dark:text-gray-100">接收</b>。
             
           </h1>
@@ -183,14 +177,14 @@ const TppPage = () => (
       </div>
     </section>
 
-    <section className="bg-blue-100 dark:bg-blue-900">
+    <section className="bg-brand-100 dark:bg-brand-900">
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-8 lg:flex align-middle">
         <div className="flex-1 justify-center align-middle">
-          <p className="text-4xl p-8 font-normal text-blue-900 dark:text-blue-200 max-w-none">
+          <p className="text-4xl p-8 font-normal text-brand-900 dark:text-brand-200 max-w-none">
             纪铎谨在此感谢
-            <Link to="https://www.csc.edu.cn/" className="hover:text-blue-700
+            <a href="https://www.csc.edu.cn/" className="hover:text-brand-700
             transition-all duration-150 ease-in-out hover:underline font-bold
-            dark:hover:text-blue-200">国家留学基金委</Link>对于本项目的持续资助。
+            dark:hover:text-brand-200">国家留学基金委</a>对于本项目的持续资助。
           </p>  
         </div>
 
@@ -212,9 +206,9 @@ const TppPage = () => (
       <div className="w-full mx-auto max-w-(--breakpoint-xl) px-6 py-8">
         <p className="text-2xl mt-2 font-normal text-gray-500 dark:text-gray-200 max-w-none">
           如果您对于我们的工作有任何问题或建议，请随时&nbsp;
-           <Link to="/contact" className="text-blue-500 dark:text-blue-200 hover:text-blue-700
+           <Link to="/contact/" className="text-brand-700 dark:text-brand-200 hover:text-brand-700
            transition-all duration-150 ease-in-out underline
-           dark:hover:text-blue-200">联系我</Link>.
+           dark:hover:text-brand-200">联系我</Link>.
         </p>  
       </div>
 

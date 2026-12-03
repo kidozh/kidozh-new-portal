@@ -3,21 +3,19 @@ import * as React from "react"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import { graphql } from "gatsby"
-import { useTranslation } from 'gatsby-plugin-react-i18next'
+import { Link, useTranslation } from "gatsby-plugin-react-i18next"
 import { GoFile } from "react-icons/go";
 import Portrait from "../../static/images/portrait.jpeg"
-import { Link } from "gatsby";
+
 
 const CVPage = () => {
     const { t } = useTranslation()
 
     return (
     <Layout>
-        <a href="/files/jiduo_cv.pdf" className="">
-            <div className="flex items-center justify-center h-16 bg-blue-200 dark:bg-green-900 text-slate-900 dark:text-gray-200 transition-all hover:bg-blue-300 dark:hover:bg-green-700 group hover:h-18 ease-in-out">
-                <GoFile className="text-2xl group-hover:text-3xl mr-2 group-hover:mr-4 ease-in-out" />
-                <span className="text-lg group-hover:text-xl font-semibold ">{t('resume.viewPdf')}</span>
-            </div>
+        <a href="/files/jiduo_cv.pdf" className="flex h-16 items-center justify-center gap-2 bg-brand-600 font-semibold text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+            <GoFile className="text-2xl" aria-hidden="true" />
+            <span className="text-lg">{t('resume.viewPdf')}</span>
         </a>
         <section className="bg-gray-100 dark:bg-slate-800 text-slate-900 dark:text-gray-200">
             <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-16 rounded-xs">
@@ -30,8 +28,8 @@ const CVPage = () => {
                             </div>
                         </div>
                         <div class="place-self-end grid justify-items-end">
-                            <h1 class="text-7xl font-extrabold font-montserrat">{t('resume.name')}</h1>
-                            <p class="text-xl mt-5 font-roboto">{t('resume.subtitle')}</p>
+                            <h1 class="text-7xl font-extrabold">{t('resume.name')}</h1>
+                            <p class="text-xl mt-5">{t('resume.subtitle')}</p>
                         </div>
                     </div>
 
@@ -52,10 +50,10 @@ const CVPage = () => {
 
                         <strong class="text-xl font-medium">{t('resume.frameworks')}</strong>
                         <ul class="flex w-full mt-2 mb-10">
-                            <li class="px-2 mt-2 w-4/12 bg-pink-600 text-white text-center rounded-tl-lg rounded-bl-lg">Keras
+                            <li class="px-2 mt-2 w-4/12 bg-brand-600 text-white text-center rounded-tl-lg rounded-bl-lg">Keras
                             </li>
-                            <li class="px-2 mt-2 w-4/12 bg-blue-600 text-white text-center">Flutter</li>
-                            <li class="px-2 mt-2 w-4/12 bg-yellow-500 text-white text-center rounded-tr-lg rounded-br-lg">PyTorch
+                            <li class="px-2 mt-2 w-4/12 bg-brand-600 text-white text-center">Flutter</li>
+                            <li class="px-2 mt-2 w-4/12 bg-brand-700 text-white text-center rounded-tr-lg rounded-br-lg">PyTorch
                             </li>
 
                         </ul>
@@ -82,12 +80,12 @@ const CVPage = () => {
                     </div>
                     <div class="md:col-span-4">
                         <section>
-                            <h2 class="text-2xl pb-1 border-b font-semibold font-montserrat">{t('resume.about')}</h2>
+                            <h2 class="text-2xl pb-1 border-b font-semibold">{t('resume.about')}</h2>
                             <p className="mt-4">{t('resume.aboutParagraph')}</p>
 
                         </section>
                         <section>
-                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold font-montserrat">{t('resume.projects')}</h2>
+                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold">{t('resume.projects')}</h2>
                             {/* <ul class="mt-1">
                                 <li class="py-2">
                                     <div class="flex justify-between my-1">
@@ -183,40 +181,40 @@ const CVPage = () => {
                                 </li>
                             </ul> */}
                             <p class="mt-4">
-                                {t('resume.visitProjectsPrefix')} <Link className="text-purple-500
-                                 dark:text-purple-300 hover:text-purple-900
-                                  dark:hover:text-purple-100" to="/project">{t('resume.projectsPage')}</Link> {t('resume.visitProjectsSuffix')}</p>
+                                {t('resume.visitProjectsPrefix')} <Link className="text-brand-700
+                                 dark:text-brand-300 hover:text-brand-900
+                                  dark:hover:text-brand-100" to="/project/">{t('resume.projectsPage')}</Link> {t('resume.visitProjectsSuffix')}</p>
                         </section>
 
                         <section>
-                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold font-montserrat">{t('resume.selectedPublications')}</h2>
+                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold">{t('resume.selectedPublications')}</h2>
 
-                            <p class="mt-2 border-l-8 border-blue-600 dark:border-green-600 pl-2 bg-blue-50 dark:bg-green-800 p-4 font-roboto">
-                                {t('resume.visitPublicationsPrefix')} <a className="text-blue-500
-                                 dark:text-blue-300 hover:text-blue-900
-                                  dark:hover:text-blue-100" href="https://scholar.google.com/citations?user=nudc3xUAAAAJ">{t('resume.googleScholar')}</a> {t('resume.visitPublicationsSuffix')}</p>
+                            <p class="mt-2 border-l-8 border-brand-600 dark:border-brand-600 pl-2 bg-brand-50 dark:bg-brand-800 p-4">
+                                {t('resume.visitPublicationsPrefix')} <a className="text-brand-700
+                                 dark:text-brand-300 hover:text-brand-900
+                                  dark:hover:text-brand-100" href="https://scholar.google.com/citations?user=nudc3xUAAAAJ">{t('resume.googleScholar')}</a> {t('resume.visitPublicationsSuffix')}</p>
 
                             <ul class="mt-1 list-decimal list-inside">
                                 <li class="py-2">
-                                    <strong class="underline">Jiduo Zhang</strong>, Robert Heinemann, Otto Jan Bakker, Siqi Li, Xiaoyu Xiao, and Yixian Ding. "Minimum Sufficient Signal Condition of Identifying Process Incidence in Stacked Drilling Through Deep Learning." <i>Mechanical Systems and Signal Processing</i>. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q1 TOP</span> <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">中科院一区 TOP</span>
+                                    <strong class="underline">Jiduo Zhang</strong>, Robert Heinemann, Otto Jan Bakker, Siqi Li, Xiaoyu Xiao, and Yixian Ding. "Minimum Sufficient Signal Condition of Identifying Process Incidence in Stacked Drilling Through Deep Learning." <i>Mechanical Systems and Signal Processing</i>. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q1 TOP</span> <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">中科院一区 TOP</span>
                                 </li>
                                 <li class="py-2">
-                                    <strong class="underline">Zhang, J.</strong>, Heinemann, R, Bakker OJ. (2025). Process incidence monitoring in material identification during drilling stacked structures using support vector machine. The International Journal of Advanced Manufacturing Technology, 136(2), 827-840. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q2</span>
+                                    <strong class="underline">Zhang, J.</strong>, Heinemann, R, Bakker OJ. (2025). Process incidence monitoring in material identification during drilling stacked structures using support vector machine. The International Journal of Advanced Manufacturing Technology, 136(2), 827-840. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q2</span>
                                 </li>
                                 <li class="py-2">
-                                    <strong class="underline">Zhang, J.</strong>, Heinemann, R, Bakker OJ. (2025). Knot-TPP: A Unified Deep Learning Model for Process Incidence and Tool Wear Monitoring in Stacked Drilling. Journal of Manufacturing and Materials Processing. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q2</span>
-                                </li>
-
-                                <li class="py-2">
-                                    Sun, Huibin, <strong class="underline">Jiduo Zhang</strong>, Rong Mo, and Xianzhi Zhang. "In-process tool condition forecasting based on a deep learning method." <i>Robotics and Computer-Integrated Manufacturing</i> 64 (2020): 101924. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q1 TOP</span> <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">中科院一区 TOP</span>
+                                    <strong class="underline">Zhang, J.</strong>, Heinemann, R, Bakker OJ. (2025). Knot-TPP: A Unified Deep Learning Model for Process Incidence and Tool Wear Monitoring in Stacked Drilling. Journal of Manufacturing and Materials Processing. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q2</span>
                                 </li>
 
                                 <li class="py-2">
-                                    Sun, Huibin, Junlin Pan, <strong class="underline">Jiduo Zhang</strong>, and Dali Cao. "Non-linear Wiener process–based cutting tool remaining useful life prediction considering measurement variability." <i>The International Journal of Advanced Manufacturing Technology</i> 107, no. 11 (2020): 4493-4502. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q2</span>
+                                    Sun, Huibin, <strong class="underline">Jiduo Zhang</strong>, Rong Mo, and Xianzhi Zhang. "In-process tool condition forecasting based on a deep learning method." <i>Robotics and Computer-Integrated Manufacturing</i> 64 (2020): 101924. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q1 TOP</span> <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">中科院一区 TOP</span>
                                 </li>
 
                                 <li class="py-2">
-                                    Sun, Huibing, Junling Pan, <strong class="underline">Jiduo Zhang</strong>, and Rong Mo. "Digital twin model for cutting tools in machining process." <i>Computer Integrated Manufacturing Systems</i> 25, no. 6 (2019): 1474-1480. <span class="text-sm p-1 m-2 bg-blue-600 text-white rounded-sm break-keep">JCR Q1 TOP</span>
+                                    Sun, Huibin, Junlin Pan, <strong class="underline">Jiduo Zhang</strong>, and Dali Cao. "Non-linear Wiener process–based cutting tool remaining useful life prediction considering measurement variability." <i>The International Journal of Advanced Manufacturing Technology</i> 107, no. 11 (2020): 4493-4502. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q2</span>
+                                </li>
+
+                                <li class="py-2">
+                                    Sun, Huibing, Junling Pan, <strong class="underline">Jiduo Zhang</strong>, and Rong Mo. "Digital twin model for cutting tools in machining process." <i>Computer Integrated Manufacturing Systems</i> 25, no. 6 (2019): 1474-1480. <span class="text-sm p-1 m-2 bg-brand-600 text-white rounded-sm break-keep">JCR Q1 TOP</span>
                                 </li>
                                 
                             </ul>
@@ -226,7 +224,7 @@ const CVPage = () => {
                         </section>
                         
                         <section>
-                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold font-montserrat">{t('resume.education')}</h2>
+                            <h2 class="text-2xl mt-6 pb-1 border-b font-semibold">{t('resume.education')}</h2>
                             <ul class="mt-2">
                                 <li class="pt-4">
                                     <p class="flex justify-between text-sm"><strong class="text-base">The University of Manchester

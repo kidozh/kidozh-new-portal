@@ -1,0 +1,23 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  /* The existing wave tile is 100px wide; one extra tile covers the moving edge. */
+  inset: 0 -100px 0 0;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: drift 12s linear infinite; }
+}
