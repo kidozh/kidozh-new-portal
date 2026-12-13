@@ -8,30 +8,43 @@ import { Link, useTranslation } from "gatsby-plugin-react-i18next"
 const NotFoundPage = () => {
   const { t } = useTranslation()
   return (
-  <Layout>
-    <section className="bg-gray-50 dark:bg-stone-800">
-      <div className="px-6 py-16 sm:p-16 lg:p-36">
-        <h1 className="text-4xl dark:text-white text-black">
-          <span className="font-bold text-8xl dark:text-brand-300 text-brand-700">404</span>: {t('notFound.title')}
+    <Layout>
+      <section className="bg-gray-50 px-6 py-20 text-center dark:bg-stone-800 sm:py-28">
+        <h1 className="text-3xl font-semibold text-gray-900 dark:text-white sm:text-4xl">
+          <span className="text-brand-700 dark:text-brand-300 mb-5 block text-8xl font-bold">
+            404
+          </span>
+          {t("notFound.title")}
         </h1>
-        <p className="text-2xl mt-8 font-light dark:text-slate-100 text-slate-600">{t('notFound.message')}</p>
-        <hr className="h-1 my-8 w-32 mt-16 mb-16 border-2 bg-brand-400 dark:bg-brand-400" />
-  <p className="text-2xl mt-4 font-light dark:text-slate-100 text-slate-600">{t('notFound.backHome')} <Link to="/" className="text-brand-600 dark:text-brand-300">{t('nav.home')}</Link>.</p>
-      </div>
-      
-    </section>
-    
-  </Layout>
+        <p className="text-balance mt-4 text-lg text-slate-600 dark:text-slate-300">
+          {t("notFound.message")}
+        </p>
+        <Link
+          to="/"
+          className="bg-brand-700 hover:bg-brand-800 mt-8 inline-block rounded-full px-6 py-3 font-medium text-white"
+        >
+          {t("notFound.backHome")}
+        </Link>
+      </section>
+    </Layout>
   )
 }
 
-export const Head = () => <Seo title="404: Not Found" />
+export const Head = ({ pageContext }) => (
+  <Seo
+    title={
+      pageContext.language === "zh"
+        ? "404 · 页面未找到"
+        : "404 · Page not found"
+    }
+  />
+)
 
 export default NotFoundPage
 
 export const query = graphql`
   query ($language: String!) {
-    locales: allLocale(filter: {language: {eq: $language}}) {
+    locales: allLocale(filter: { language: { eq: $language } }) {
       edges {
         node {
           ns

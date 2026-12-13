@@ -18,14 +18,14 @@ const IndexPage = ({ data }) => {
   return (
     <Layout>
       <section className={`${styles.hero} bg-gray-50 before:bg-fine-wave-bg-light dark:bg-slate-600 dark:before:bg-fine-wave-bg-dark`}>
-        <div className="mx-auto max-w-(--breakpoint-xl) px-5 py-14 sm:px-6 sm:py-20 lg:py-32">
+        <div className="mx-auto max-w-(--breakpoint-xl) px-5 py-14 sm:px-6 sm:py-20 lg:px-16 lg:py-32">
           <h1 className="text-5xl font-bold text-gray-800 sm:text-6xl dark:text-white">
-            {t('index.hi')}<span className="text-orange-600 dark:text-orange-500">.</span>
+            {t('index.hi')}<span className="text-orange-600 dark:text-orange-500">{t('index.full_stop_mark')}</span>
           </h1>
           <p className="mt-5 max-w-3xl text-xl leading-relaxed text-gray-600 sm:text-2xl dark:text-gray-200">
-            {t('index.description')}
+            {t('index.description')}<span className="text-orange-600 dark:text-orange-500">{t('index.full_stop_mark')}</span>
           </p>
-          <div className="mt-8 flex flex-col gap-3 min-[32rem]:flex-row min-[32rem]:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 break-words min-[32rem]:flex-row min-[32rem]:flex-wrap">
             {profiles.map(({ key, color }) => (
               <a
                 key={key}

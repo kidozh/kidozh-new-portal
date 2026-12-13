@@ -17,7 +17,7 @@ const TppPage = () => (
         <h4 class="text-2xl font-medium text-brand-700 dark:text-brand-100 text-center">消除深度学习模型处理信号的输入障碍</h4>
         <h1 className="text-5xl sm:text-7xl md:text-8xl mt-2 text-center font-bold text-slate-900 dark:text-white">时间金字塔池化模型</h1>
         <p className="mt-16 mb-0 font-bold text-gray-400 max-w-none dark:text-gray-300 text-center">
-          <a href="#">Jiduo Zhang</a><sup>1*</sup>, &nbsp;
+          <Link to="/resume/">张纪铎</Link><sup>1*</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</a><sup>1</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</a><sup>1</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://www.researchgate.net/profile/Menghui-Zhu">Menghui Zhu</a><sup>1</sup></p>

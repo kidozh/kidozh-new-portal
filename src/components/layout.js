@@ -12,33 +12,47 @@ import { useI18next } from "gatsby-plugin-react-i18next"
 import Header from "./header"
 import "./layout.css"
 import Footer from "./footer"
-// Script import removed; theme toggle is React driven in Header
 
 // Negotiate language once on entry. Later URLs, including Back/Forward, are explicit.
 let checkedEntryLanguage = false
+
+function entryLanguage(languages) {
+  // Static hosts also serve the default 404.html for missing /zh/ URLs.
+  if (/^\/zh(?:\/|$)/.test(window.location.pathname)) return "zh"
+
+  const preferences = [...(navigator.languages || [navigator.language])]
+  try {
+    const saved = localStorage.getItem("gatsby-i18next-language")
+    if (saved) preferences.unshift(saved)
+  } catch {
+    // Browser language still applies if local storage is unavailable.
+  }
+  return preferences
+    .map(tag => tag.toLowerCase().split("-")[0])
+    .find(tag => languages.includes(tag))
+}
 
 const Layout = ({ children }) => {
   const { language, languages, originalPath, routed } = useI18next()
 
   React.useEffect(() => {
     document.documentElement.lang = language
-    if (checkedEntryLanguage) return
-    checkedEntryLanguage = true
-    if (routed) return
-
-    const preferences = [...(navigator.languages || [navigator.language])]
-    try {
-      const saved = localStorage.getItem("gatsby-i18next-language")
-      if (saved) preferences.unshift(saved)
-    } catch {
-      // Browser language still applies if local storage is unavailable.
+    if (!checkedEntryLanguage) {
+      checkedEntryLanguage = true
+      const preferred = routed ? language : entryLanguage(languages)
+      if (preferred && preferred !== language) {
+        const { search, hash } = window.location
+        navigate(`/${preferred}${originalPath}${search}${hash}`, { replace: true })
+        return
+      }
     }
-    const preferred = preferences
-      .map(tag => tag.toLowerCase().split("-")[0])
-      .find(tag => languages.includes(tag))
-    if (preferred && preferred !== language) {
-      const { search, hash } = window.location
-      navigate(`/${preferred}${originalPath}${search}${hash}`, { replace: true })
+
+    // Warm only the final language, including when the mobile menu is closed.
+    const connection = navigator.connection
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return
+    const resume = document.querySelector("nav a[data-resume-link]")
+    if (resume && resume.pathname !== window.location.pathname) {
+      void window.___loader?.loadPage(resume.pathname)
     }
   }, [language, languages, originalPath, routed])
 
@@ -72,14 +86,9 @@ const Layout = ({ children }) => {
 })();`
         }}
       />
-  <Header siteTitle={data.site.siteMetadata?.title || `Title`} />
-      
-        <main>{children}</main>
-        
-        
-      
+      <Header siteTitle={data.site.siteMetadata?.title || "kidozh"} />
+      <main>{children}</main>
       <Footer />
-      
     </>
   )
 }

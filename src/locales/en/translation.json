@@ -17,7 +17,8 @@
   },
   "index": {
     "hi": "Hi",
-    "description": "I am Jiduo Zhang and a Ph.D. student majoring in Mechanical Engineering at The University of Manchester.",
+    "description": "I’m Jiduo Zhang. I earned my PhD in Mechanical Engineering at the University of Manchester",
+    "full_stop_mark": ".",
     "github": "GitHub",
     "researchgate": "ResearchGate",
     "googleScholar": "Google Scholar",
@@ -33,9 +34,9 @@
   },
   "resume": {
     "name": "Jiduo Zhang",
-    "subtitle": "PhD student in The University of Manchester",
-    "viewPdf": "View in PDF (Full content)",
-    "contactDetails": "Contact Details",
+    "subtitle": "PhD in Mechanical Engineering, University of Manchester",
+    "viewPdf": "View full CV (PDF)",
+    "profiles": "Profiles",
     "frameworks": "Frameworks",
     "researchInterests": "Research Interests",
     "skills": "Skills",
@@ -45,17 +46,14 @@
     "visitProjectsSuffix": "to get detailed information about my projects.",
     "visitPublicationsPrefix": "Please visit the",
     "googleScholar": "Google Scholar",
-    "visitPublicationsSuffix": "to view all of my publication.",
+    "visitPublicationsSuffix": "to see all my publications.",
     "projects": "Projects",
     "selectedPublications": "Selected Publications",
     "education": "Education"
     ,
-    "emailLabel": "E-mail",
-    "locationLabel": "Location",
-    "locationValue": "Manchester, United Kingdom",
     "researchList": ["Deep learning","Adaptive drilling","Tool condition monitoring","Machine tool"],
     "skillsList": ["HTML","CSS","JavaScript","React","Node.js","Python","C/C++","Dart","Java","Kotlin"],
-    "aboutParagraph": "Jiduo is currently a PhD student at The University of Manchester (UoM). Prior to this, he obtained his BSc and MSc degree in Aircraft Manufacturing at Northwestern Polytechnical University (NPU) in China. By the exchange program between NPU and RWTH Aachen, the bachelor dissertation was defended in Aachen in 2017. His research interests include deep learning, adaptive drilling, tool condition monitoring and machine tool. He is currently working on the research entitled \"Preventive process condition monitoring of drilling advanced aerospace materials based on deep learning technology\""
+    "aboutParagraph": "I earned my PhD in Mechanical Engineering at the University of Manchester in 2025. My doctoral research explored how deep learning can identify material transitions and monitor tool wear during drilling. I earned my bachelor’s and master’s degrees in Aircraft Manufacturing at Northwestern Polytechnical University and defended my undergraduate thesis at RWTH Aachen University in 2017."
   },
   "contact": {
     "email": "Email",
@@ -70,8 +68,8 @@
   },
   "notFound": {
     "title": "Not Found",
-    "message": "You just hit a route that doesn't exist... the sadness.",
-    "backHome": "You can go back to the home page"
+    "message": "This page may have moved or the link may be incorrect.",
+    "backHome": "Back to home"
   }
   ,
   "project": {
@@ -91,6 +89,18 @@
     "tppDescription": "Predictive modelling of drilling processes to estimate tool wear and performance using sensor data and machine learning.",
     "lstmtitle": "LSTM-based Hybrid Prediction",
     "lstmDescription": "Applying LSTM neural networks for time-series prediction in machining process monitoring and tool condition estimation.",
+    "hybrid": {
+      "label": "Hybrid prediction",
+      "title": "One model for drilling stages and tool wear",
+      "affiliation": "Department of Mechanical and Aerospace Engineering, University of Manchester",
+      "read": "Read the paper",
+      "question": "How can we track tool wear as the drill moves between materials?",
+      "summary": "Cutting conditions change as a drill moves from carbon fibre reinforced polymer into aluminium. We trained a deep learning model on signals collected at different levels of tool wear. It estimates both the drilling stage and the condition of the tool.",
+      "stages": "The model distinguishes five stages, from first contact through cutting the composite, crossing the interface and cutting aluminium to leaving the workpiece. Together with the wear estimate, this helps determine when to adjust cutting parameters or replace the tool.",
+      "publication": "In-process unified prediction for process incidence and tool wear based on a deep learning approach",
+      "thanks": "We thank the China Scholarship Council for supporting this research.",
+      "contact": "Contact the authors"
+    },
     "cards": {
       "minimalDesign": {
         "title": "Minimal Deep Learning System for Stacked Drilling",

@@ -14,7 +14,5 @@ exports.onRenderBody = ({ pathname, pathPrefix, setHeadComponents, setHtmlAttrib
     dataHint("preload", `${dataRoot}/app-data.json`),
     dataHint("preload", `${dataRoot}/${page}/page-data.json`),
   ]
-  const resume = lang === "zh" ? "zh/resume" : "resume"
-  if (page !== resume) hints.push(dataHint("prefetch", `${dataRoot}/${resume}/page-data.json`))
   setHeadComponents(hints)
 }

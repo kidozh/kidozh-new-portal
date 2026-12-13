@@ -111,7 +111,7 @@ const ProjectPage = ({ data }) => {
                             <ProjectCard
                                 title={t("project.cards.svm.title")}
                                 description={t("project.cards.svm.description")}
-                                link="#"
+                                link="https://doi.org/10.1007/s00170-024-14867-z"
                                 keywords={t("project.cards.svm.keywords")}
 
                             />

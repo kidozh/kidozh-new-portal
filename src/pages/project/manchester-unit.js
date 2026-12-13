@@ -24,12 +24,12 @@ const TppPage = () => (
         <h4 class="text-2xl font-normal text-brand-700 dark:text-brand-400 text-center">The basic signal unit representing events in machining condition</h4>
         <h1 className="text-5xl sm:text-7xl md:text-8xl mt-2 text-center font-bold text-slate-900 dark:text-white">Minimum Sufficient Unit</h1>
         <p className="mt-16 text-xl mb-0 font-bold text-gray-600 max-w-none dark:text-gray-300 text-center">
-          <a href="#">Jiduo Zhang</a><sup>1*</sup>, &nbsp;
+          <Link to="/resume/">Jiduo Zhang</Link><sup>1*</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</a><sup>1</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</a><sup>1</sup>, &nbsp;
-          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="#">Siqi Li</a><sup>2</sup>, &nbsp;
-          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="#">Xiaoyu Xiao</a><sup>3</sup>, &nbsp;
-          <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="#">Yixian Ding</a><sup>4</sup>
+          Siqi Li<sup>2</sup>, &nbsp;
+          Xiaoyu Xiao<sup>3</sup>, &nbsp;
+          Yixian Ding<sup>4</sup>
 
         </p>
 

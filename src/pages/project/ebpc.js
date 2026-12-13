@@ -138,7 +138,7 @@ const TppPage = () => {
         
 
         <p className="mt-16 mb-0 font-bold text-gray-400 max-w-none dark:text-gray-300 text-center">
-          <a href="#">Jiduo Zhang</a><sup>1*</sup>, &nbsp;
+          <Link to="/resume/">{t('resume.name')}</Link><sup>1*</sup>, &nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/robert.heinemann">Robert Heinemann</a><sup>1</sup> and&nbsp;
           <a className="hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-150 ease-in-out" href="https://research.manchester.ac.uk/en/persons/ottojan.bakker">Otto Jan Bakker</a><sup>1</sup>
         </p>

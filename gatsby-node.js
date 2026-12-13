@@ -10,6 +10,15 @@
 const path = require(`path`)
 const { createFilePath } = require(`gatsby-source-filesystem`)
 
+// The i18n plugin prefixes its own 404 wildcard twice (/zh/zh/*).
+// Keep the static page routable without shadowing valid /zh/ pages.
+exports.onCreatePage = ({ page, actions }) => {
+  if (page.path === "/zh/404/" && page.matchPath === "/zh/zh/*") {
+    actions.deletePage(page)
+    actions.createPage({ ...page, matchPath: undefined })
+  }
+}
+
 exports.onCreateNode = ({ node, getNode, actions }) => {
   const { createNodeField } = actions
 
