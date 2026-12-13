@@ -33,22 +33,47 @@ jobs:
       - run: npm ci --legacy-peer-deps --no-audit --no-fund
       - name: Build Gatsby and run browser tests
         run: npm test
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
-          path: public
+          name: site
+          path: public/
+          if-no-files-found: error
+          retention-days: 1
 
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@v6
+        with:
+          name: site
+          path: site
+      - name: Update the Pages source branch
+        run: |
+          test -s site/index.html
+          test -s site/zh/index.html
+          test "$(cat site/CNAME)" = kidozh.com
+          touch site/.nojekyll
+          rsync -a --delete --exclude=.git site/ published/
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish portal from ${GITHUB_SHA::7}"
+            git push origin HEAD:gh-pages
+          fi
+      # A GITHUB_TOKEN push does not trigger the branch-based Pages workflow.
+      - name: Request a GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
