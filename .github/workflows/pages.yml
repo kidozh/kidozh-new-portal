@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: portal-production
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
       - run: npm ci --legacy-peer-deps --no-audit --no-fund
       - name: Build Gatsby and run browser tests
         run: npm test
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: public/
@@ -44,8 +44,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
+      actions: read
       contents: write
       pages: write
     steps:
@@ -53,7 +54,7 @@ jobs:
         with:
           ref: gh-pages
           path: published
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: site
@@ -72,8 +73,28 @@ jobs:
             git commit -m "Publish portal from ${GITHUB_SHA::7}"
             git push origin HEAD:gh-pages
           fi
-      # A GITHUB_TOKEN push does not trigger the branch-based Pages workflow.
-      - name: Request a GitHub Pages build
+      - name: Verify GitHub Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        run: |
+          sha=$(git -C published rev-parse HEAD)
+          repo="repos/$GITHUB_REPOSITORY"
+          # Some branch pushes start Pages automatically. Request a build only
+          # if GitHub hasn't scheduled one for this exact revision.
+          for attempt in {1..60}; do
+            state=$(gh api "$repo/actions/runs?head_sha=$sha&event=dynamic" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0] | .conclusion // .status // "missing"')
+            echo "Pages build for $sha: $state"
+            case "$state" in
+              success) exit 0 ;;
+              queued|pending|requested|waiting|in_progress) ;;
+              missing)
+                if [[ "$attempt" == 3 ]]; then
+                  gh api --method POST "$repo/pages/builds"
+                fi ;;
+              *) exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "::error::Timed out waiting for GitHub Pages at $sha"
+          exit 1
